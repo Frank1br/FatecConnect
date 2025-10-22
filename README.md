@@ -1,6 +1,6 @@
-# FatecConect
 
-# 📋 Guia de Versionamento do Projeto - Git Flow
+
+# 📋 Guia de Versionamento do Projeto - Git Flow FatecConnect
 
 ## 🎯 Objetivo
 
@@ -181,14 +181,71 @@ develop ────────┴───────────────
 - ❌ `teste`
 - ❌ `branch-do-joao`
 
-### Commits
-- Use mensagens claras e descritivas
+### Commits - Conventional Commits
+
+Usaremos um padrão de commits para manter o histórico organizado e facilitar o entendimento das mudanças.
+
+**Formato**: `tipo: descrição breve`
+
+#### Tipos de Commits
+
+- **`feat`** - Nova funcionalidade
+  - Exemplo: `feat: adiciona validação de email no formulário`
+  - Relaciona-se com o MINOR do versionamento semântico (v1.1.0)
+
+- **`fix`** - Correção de bug
+  - Exemplo: `fix: corrige bug de login com caracteres especiais`
+  - Relaciona-se com o PATCH do versionamento semântico (v1.0.1)
+
+- **`docs`** - Mudanças na documentação
+  - Exemplo: `docs: atualiza README com instruções de instalação`
+  - Não inclui alterações em código
+
+- **`style`** - Formatação de código
+  - Exemplo: `style: ajusta indentação e remove espaços extras`
+  - Semicolons, trailing spaces, lint... (Não altera funcionalidade)
+
+- **`refactor`** - Refatoração de código
+  - Exemplo: `refactor: melhora performance do processamento de imagens`
+  - Melhora o código sem alterar funcionalidade
+
+- **`test`** - Adição ou alteração de testes
+  - Exemplo: `test: adiciona testes unitários para módulo de pagamento`
+  - Criar, alterar ou excluir testes (Não inclui alterações em código)
+
+- **`build`** - Mudanças em builds e dependências
+  - Exemplo: `build: atualiza versão do React para 18.2`
+  - Modificações em arquivos de build, package.json, etc.
+
+- **`chore`** - Tarefas gerais e configurações
+  - Exemplo: `chore: adiciona .env.example ao gitignore`
+  - Atualizações de configuração, pacotes... (Não inclui alterações em código)
+
+#### Exemplos Práticos
+
+✔️ **Bons commits**:
+- `feat: implementa sistema de carrinho de compras`
+- `fix: resolve erro de autenticação no Safari`
+- `docs: adiciona guia de contribuição`
+- `refactor: otimiza consulta ao banco de dados`
+- `test: adiciona testes para componente de login`
+- `style: formata código seguindo ESLint`
+- `build: adiciona script de deploy automatizado`
+- `chore: atualiza dependências do projeto`
+
+❌ **Commits ruins**:
+- `mudanças`
+- `fix`
+- `arrumei umas coisas`
+- `commit`
+- `alterações no código`
+
+#### Dicas para Bons Commits
+- Use verbos no imperativo: "adiciona", "corrige", "remove"
+- Seja específico sobre o que foi feito
+- Limite a primeira linha a ~50 caracteres
 - Prefira commits pequenos e frequentes
-- Exemplos bons:
-  - ✔️ "Adiciona validação de email no formulário"
-  - ✔️ "Corrige bug de login com caracteres especiais"
-  - ❌ "mudanças"
-  - ❌ "fix"
+- Um commit = uma alteração lógica
 
 ### Pull Requests (se usar GitHub/GitLab)
 - Sempre crie um PR antes de fazer merge para `develop`

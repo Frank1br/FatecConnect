@@ -85,7 +85,7 @@ DATABASES = {
 }
 
 
-AUTH_USER_MODEL = 'core.Usuario'
+AUTH_USER_MODEL = 'app.Usuario'
 
 
 # Password validation

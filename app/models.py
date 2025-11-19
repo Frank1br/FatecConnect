@@ -1,3 +1,58 @@
 from django.db import models
 
 # Create your models here.
+from django.contrib.auth.models import AbstractUser
+
+##### MODELO DE USUÁRIO (Cobre Aluno, Monitor e Coordenador)
+class Usuario(AbstractUser):
+    TIPOS_USUARIO = (
+        ('ALUNO', 'Aluno'),
+        ('MONITOR', 'Monitor'),
+        ('COORDENADOR', 'Coordenador'),
+    )
+    
+    STATUS_MONITOR = (
+        ('PENDENTE', 'Pendente'),
+        ('APROVADO', 'Aprovado'),
+        ('RECUSADO', 'Recusado'),
+    )
+
+    tipo = models.CharField(max_length=20, choices=TIPOS_USUARIO, default='ALUNO')
+    
+    # Campos específicos para o Monitor
+    materia = models.CharField(max_length=100, blank=True, null=True)
+    status_aprovacao = models.CharField(max_length=20, choices=STATUS_MONITOR, default='PENDENTE', blank=True)
+
+    def __str__(self):
+        return f"{self.username} ({self.get_tipo_display()})"
+
+#### MODELO DE SOLICITAÇÃO (Com a Lógica de Embedding)
+class Solicitacao(models.Model):
+    STATUS_SOLICITACAO = (
+        ('PENDENTE', 'Pendente'),
+        ('ACEITO', 'Aceito'),
+        ('RECUSADO', 'Recusado'),
+    )
+
+    # --- EMBEDDING (Cópia dos dados para evitar JOINs/Lookups) ---
+    # Ao criar a solicitação, salvaremos o nome e ID aqui fixos.
+    aluno_id = models.CharField(max_length=100) 
+    aluno_nome = models.CharField(max_length=150)
+    
+    monitor_id = models.CharField(max_length=100)
+    monitor_nome = models.CharField(max_length=150)
+    materia_solicitada = models.CharField(max_length=100) # Útil para busca rápida
+    # -------------------------------------------------------------
+
+    #### Dados do Pedido
+    duvida = models.TextField()
+    horario_sugerido = models.CharField(max_length=200) # Texto livre conforme seu requisito
+    
+    #### Resposta do Monitor
+    link_meeting = models.URLField(blank=True, null=True)
+    status = models.CharField(max_length=20, choices=STATUS_SOLICITACAO, default='PENDENTE')
+    
+    data_criacao = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"De {self.aluno_nome} para {self.monitor_nome} - {self.status}"

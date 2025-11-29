@@ -5,6 +5,9 @@
 __pycache__
 db.sqlite3
 media
+DjangoInstrucoes.py
+.gitignore
+.DS_Store
 
 # Backup files # 
 *.bak 

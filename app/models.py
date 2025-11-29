@@ -1,6 +1,4 @@
 from django.db import models
-
-# Create your models here.
 from django.contrib.auth.models import AbstractUser
 
 ##### MODELO DE USUÁRIO (Cobre Aluno, Monitor e Coordenador)
@@ -26,27 +24,31 @@ class Usuario(AbstractUser):
     def __str__(self):
         return f"{self.username} ({self.get_tipo_display()})"
 
-#### MODELO DE SOLICITAÇÃO (Com a Lógica de Embedding)
+
+#### MODELO DE SOLICITAÇÃO (Atualizado para o Dashboard)
 class Solicitacao(models.Model):
     STATUS_SOLICITACAO = (
         ('PENDENTE', 'Pendente'),
         ('ACEITO', 'Aceito'),
         ('RECUSADO', 'Recusado'),
+        ('CONCLUIDO', 'Concluído'), # Adicionei Concluído pois será útil para os KPIs
     )
 
-    # --- EMBEDDING (Cópia dos dados para evitar JOINs/Lookups) ---
-    # Ao criar a solicitação, salvaremos o nome e ID aqui fixos.
+    # --- EMBEDDING (Dados fixos para performance de leitura) ---
     aluno_id = models.CharField(max_length=100) 
     aluno_nome = models.CharField(max_length=150)
     
     monitor_id = models.CharField(max_length=100)
     monitor_nome = models.CharField(max_length=150)
-    materia_solicitada = models.CharField(max_length=100) # Útil para busca rápida
+    materia_solicitada = models.CharField(max_length=100)
     # -------------------------------------------------------------
 
-    #### Dados do Pedido
+    #### Dados do Pedido (Separados conforme o Design)
     duvida = models.TextField()
-    horario_sugerido = models.CharField(max_length=200) # Texto livre conforme seu requisito
+    
+    # MUDANÇA AQUI: Quebramos em Dia e Horário separados
+    dia = models.CharField(max_length=50, help_text="Ex: Segunda, 20/11") 
+    horario = models.CharField(max_length=50, help_text="Ex: 18:00")
     
     #### Resposta do Monitor
     link_meeting = models.URLField(blank=True, null=True)
@@ -55,4 +57,4 @@ class Solicitacao(models.Model):
     data_criacao = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"De {self.aluno_nome} para {self.monitor_nome} - {self.status}"
+        return f"{self.materia_solicitada} - {self.dia} às {self.horario}"

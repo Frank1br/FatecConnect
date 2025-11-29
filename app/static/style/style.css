@@ -1,0 +1,88 @@
+body{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    color: rgb(23, 106, 155);
+    text-align: center;
+}
+
+a:hover{
+    text-decoration: underline overline;
+}
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background-color: #aa0000;
+    padding: 20px;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    font-family: Arial, sans-serif;
+
+     display: flex;
+    flex-direction: column;  /* itens empilhados verticalmente */
+
+}
+
+.logo-text{
+    padding-left:20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(238, 238, 238);
+    text-decoration: solid;
+    
+}
+
+/* Links */
+.menu a {
+    text-decoration: none;
+    color: white;
+    margin:5px 0;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.bottom-items{
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;   /* itens em coluna */
+
+}
+
+/* Dashboard Aluno */
+
+.navbar-brand{
+    padding: 20%;
+    text-decoration: solid;
+}
+
+.list-group{
+    width: 850px;
+    max-width: 90%;    
+    margin: 0 auto;
+}
+
+.cards-container {
+    display: flex;
+    gap: 80px;            /* espaço entre os cards */
+    justify-content: center; /* centralizar tudo */
+    margin-top: 20px;
+}
+
+.card {
+    width: 200px;        /* deixa quadrado */
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    text-align: center;
+    
+}
+

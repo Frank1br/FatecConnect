@@ -1,0 +1,143 @@
+body{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    color: rgb(23, 106, 155);
+    text-align: center;
+}
+
+a:hover{
+    text-decoration: underline overline;
+}
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background-color: #aa0000;
+    padding: 20px;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    font-family: Arial, sans-serif;
+
+     display: flex;
+    flex-direction: column;  /* itens empilhados verticalmente */
+
+}
+
+.logo-text{
+    padding-left:20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(238, 238, 238);
+    text-decoration: solid;
+    
+}
+
+/* Links */
+.menu a {
+    text-decoration: none;
+    color: white;
+    margin:5px 0;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.bottom-items{
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;   /* itens em coluna */
+
+}
+
+/* Dashboard Aluno */
+
+.navbar-brand{
+    padding: 0;
+}
+
+.main-content {
+    box-sizing: border-box; 
+    margin-left: 260px; 
+    max-width: calc(100% - 260px); 
+    width: 100%;
+    padding: 20px; 
+}
+
+.cards-container {
+    display: flex;
+    gap: 30px; 
+    justify-content: flex-start; 
+    margin-top: 20px;
+    flex-wrap: wrap; 
+}
+
+.card {
+    width: auto; 
+    min-width: 200px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.list-group{
+    width: 100%; 
+    max-width: none;
+    margin: 0;
+}
+
+.scroll-table-wrapper {
+    overflow-x: auto; 
+    width: 100%; 
+}
+
+.scroll-table-wrapper table {
+    min-width: 700px; 
+}
+
+@media (max-width: 768px) {
+    
+    .sidebar {
+        position: relative; 
+        width: 100%;
+        height: auto;
+    }
+    
+    .main-content {
+        margin-left: 0; 
+        max-width: 100vw; 
+        padding: 10px;
+    }
+
+    .cards-container {
+        flex-direction: column; 
+        gap: 15px;
+    }
+    
+    .card {
+        min-width: 100%;
+    }
+    
+    .d-flex.justify-content-between.align-items-center.mb-4.pt-3 {
+        flex-direction: column; 
+        align-items: flex-start !important;
+    }
+    
+    .d-flex form {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .scroll-table-wrapper table {
+        min-width: 500px; 
+    }
+}

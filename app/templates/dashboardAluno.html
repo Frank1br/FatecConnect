@@ -1,0 +1,102 @@
+{% extends "template.html" %}
+
+{% block titulo %} Dashboard Aluno {% endblock %}
+
+{% block conteudo %}
+<div class="main-content"> 
+
+    <div class="d-flex justify-content-between align-items-center mb-4 pt-3">
+        <h3>Dashboard do Aluno</h3>
+        <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search"/>
+            <button class="btn btn-danger" type="submit">Buscar</button>
+        </form>
+    </div>
+
+    <hr>
+    <div class="cards-container" >
+        <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Total de Aulas assistidas:</h5>
+                <h5 class="display-4">14</h5> </div>
+        </div>
+        <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Monitorias Agendadas:</h5>
+                <h5 class="display-4">5</h5>
+            </div>
+        </div>
+        <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Próxima Monitoria:</h5>
+                <p>Você não possui nenhuma monitoria agendada</p>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <h4 class="mt-4 mb-3">Agendamentos</h4>
+    
+    <div class="scroll-table-wrapper">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th scope="col">Horário</th>
+                    <th scope="col">Nome da Materia</th>
+                    <th scope="col">Monitor</th>
+                    <th scope="col">Link</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Hoje, 18:30</td>
+                    <td>Revisão: Algoritmo e Lógica da Programação</td>
+                    <td>Rigonne</td>
+                    <td>...</td>
+                    <td class="text-success">Aceito</td>
+                </tr>
+                <tr>
+                    <td>Quinta-feira, 17:10</td>
+                    <td>Banco Relacional</td>
+                    <td>Frank</td>
+                    <td>...</td>
+                    <td class="text-danger">Negado</td>
+                </tr>
+                <tr>
+                    <td>Sábado, 14:10</td>
+                    <td>Revisão: Design</td>
+                    <td>Aline</td>
+                    <td>...</td>
+                    <td class="text-secondary">Pendente</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+
+<div class="list-container mt-5">
+    <h4>Histórico</h4>
+    <ul class="list-group">
+        
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            Monitoria de Programação em Python
+            <small class="text-muted">Ocorrido em: 15/Out ás 16:50</small>
+        </li>
+        
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            Monitoria de Banco de Dados
+            <small class="text-muted">Ocorrido em: 01/Nov ás 13:00</small>
+        </li>
+        
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            Monitoria de Redes de Computadores
+            <small class="text-muted">Ocorrido em: 25/Nov ás 14:10</small>
+        </li>
+        
+    </ul>
+</div>
+    
+</div>
+{% endblock %}

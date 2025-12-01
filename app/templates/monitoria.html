@@ -7,59 +7,110 @@
 {% endblock %}
 
 {% block conteudo %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div class="monitoria-header">
-        <h3>Monitorias</h3>
-        <p class="text-muted">Encontre aqui as monitorias disponíveis para você!</p>
-    </div>
+<div class="container-fluid px-4">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        
+        <div class="monitoria-header">
+            <h2>Monitorias</h2>
+            <p class="text-muted">Encontre aqui as monitorias disponíveis para você!</p>
+        </div>
 
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Filtro
-        </button>
-        <ul class="dropdown-menu">
-            <li><button class="dropdown-item" type="button">Todos os cursos</button></li>
-            <li><button class="dropdown-item" type="button">DSM</button></li>
-            <li><button class="dropdown-item" type="button">ADS</button></li>
-            <li><button class="dropdown-item" type="button">COMEX</button></li>
-        </ul>
-    </div>
-</div>
-
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 monitorias-grid">
-    <div class="col">
-        <div class="card card-monitoria h-100">
-            <img src="{% static 'midia/monitoriaAlgLog.png'%}" class="card-img-top" alt="Monitoria Algoritmos e Lógica">
-            
-            <div class="card-body body-monitoria">
-                <h5 class="card-title title-monitoria">Revisão: Lógica da Programação</h5>
-                <li class="list-group-item">
-                        <i class="bi bi-calendar-event me-2"></i> <span class="fw-bold">Data:</span> 20/06/2026
-                        <i class="bi bi-clock me-2"></i> <span class="fw-bold">Horário:</span> 18:30 - 19:30
-                    </li>
-                <hr>
-                <p class="card-text text-monitoria">Revisando todo o contéudo do 1º semestre de algoritmos.</p>
-                <ul class="list-group list-group-flush info-detalhes">
-                    <li class="list-group-item">
-                        <i class="bi bi-journals me-2"></i> <span class="fw-bold">Curso:</span> Desenvolvimento de Software Multiplataforma
-                    </li>
-                </ul>
-            </div>
-            
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item d-flex justify-content-start align-items-center monitor-info-item">
-                    <img src="{% static 'midia/icons/login.png'%}" class="img-user me-2" alt="user">
-                    <span class="fw-bold me-auto">Rigonne</span>
-                    <div class="monitor-rating text-warning">
-                        <i class="bi bi-star-fill"></i> 9.8
-                    </div>
-                </li>
+        <div class="dropdown">
+            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Filtro
+            </button>
+            <ul class="dropdown-menu">
+                <li><button class="dropdown-item" type="button">Todos os cursos</button></li>
+                <li><button class="dropdown-item" type="button">DSM</button></li>
+                <li><button class="dropdown-item" type="button">ADS</button></li>
+                <li><button class="dropdown-item" type="button">COMEX</button></li>
             </ul>
-            <div class="card-footer p-0 border-0">
-                <button class="btn btn-success btn-solicitar w-100">Solicitar Monitoria</button>
-            </div>
         </div>
     </div>
-    
-</div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 monitorias-grid">
+        
+        <div class="col">
+            <div class="card card-monitoria h-100">
+                <img src="{% static 'midia/monitoriaAlgLog.png'%}" class="card-img-top" alt="Monitoria Algoritmos e Lógica">
+                
+                <div class="card-body body-monitoria">
+                    <h5 class="card-title title-monitoria">Revisão: Lógica da Programação</h5>
+                    
+                    <div class="d-flex flex-column info-data-hora">
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-calendar-event me-2"></i> 
+                            <span class="fw-bold me-1">Data:</span> 20/02/2026
+                        </div> 
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-clock me-2"></i>
+                            <span class="fw-bold me-1">Horário:</span> 18:30 - 19:30
+                        </div>
+                    </div>
+                    <hr>
+
+                    <p class="card-text text-monitoria mb-2">Revisando todo o contéudo do 1º semestre de algoritmos.</p>
+                    
+                    <p class="card-text info-curso-paragrafo mb-2">
+                        <i class="bi bi-journals me-2"></i> <span class="fw-bold">Curso:</span> DSM
+                    </p>
+                </div>
+                
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-start align-items-center monitor-info-item">
+                        <img src="{% static 'midia/icons/login.png'%}" class="img-user me-2" alt="user">
+                        <span class="fw-bold me-auto">Rigonne</span>
+                        <div class="monitor-rating text-warning">
+                            <i class="bi bi-star-fill"></i> 9.8
+                        </div>
+                    </li>
+                </ul>
+                <div class="card-footer p-0 border-0">
+                    <button class="btn btn-success btn-solicitar w-100">Solicitar Monitoria</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col">
+            <div class="card card-monitoria h-100">
+                <img src="{% static 'midia/monitoriaAlgLog.png'%}" class="card-img-top" alt="Monitoria Algoritmos e Lógica">
+                
+                <div class="card-body body-monitoria">
+                    <h5 class="card-title title-monitoria"> Banco Relacional</h5>
+                    
+                    <div class="d-flex flex-column info-data-hora">
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-calendar-event me-2"></i> 
+                            <span class="fw-bold me-1">Data:</span> 14/02/2026
+                        </div> 
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-clock me-2"></i>
+                            <span class="fw-bold me-1">Horário:</span> 17:10 - 18:30
+                        </div>
+                    </div>
+                    <hr>
+
+                    <p class="card-text text-monitoria mb-2">Aprendendo comando de SQL</p>
+                    
+                    <p class="card-text info-curso-paragrafo mb-2">
+                        <i class="bi bi-journals me-2"></i> <span class="fw-bold">Curso:</span> ADS
+                    </p>
+                </div>
+                
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-start align-items-center monitor-info-item">
+                        <img src="{% static 'midia/icons/login.png'%}" class="img-user me-2" alt="user">
+                        <span class="fw-bold me-auto">Frank</span>
+                        <div class="monitor-rating text-warning">
+                            <i class="bi bi-star-fill"></i> 9.3
+                        </div>
+                    </li>
+                </ul>
+                <div class="card-footer p-0 border-0">
+                    <button class="btn btn-success btn-solicitar w-100">Solicitar Monitoria</button>
+                </div>
+            </div>
+        </div>
+        
 {% endblock %}

@@ -39,7 +39,7 @@
                             <form action="#" method="post">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-logout bg-transparent border-0">
-                                    <img src="{% static 'midia/icons/sairLogin.png' %}"style="width: 28px; color: ;">
+                                    <img src="{% static 'midia/icons/sairLogin.png' %}"style="width: 28px;">
                                 </button>
                             </form>
                         </li>
@@ -47,7 +47,7 @@
                     {% comment %} {% else %} {% endcomment %}
                         <li class="nav-item text-center">
                             <a href="#" class="perfil-link">
-                                <img src="{% static 'midia/icons/login.png' %}" style="width: 28px; color: white;">
+                                <img src="{% static 'midia/icons/login.png' %}" class="icon-login" style="width: 28px;">
                                 <div class="perfil-texto">Login</div>
                             </a>
                         </li>

@@ -71,10 +71,10 @@ body, html {
     padding: 0;
     line-height: 1;
     margin-left: 10px;
+    color: white;
 }
 
 .btn-logout img {
-    filter: invert(100%);
     width: 28px;
     transition: opacity 0.3s;
 }
@@ -93,6 +93,10 @@ body, html {
     padding: 15px 0; 
     width: 100%;
     margin-top: 0; 
+}
+
+.icon-login {
+    color: white;
 }
 
 @media (min-width: 992px) {

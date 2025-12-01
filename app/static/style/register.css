@@ -1,0 +1,60 @@
+
+body {
+    background-color: #f8f9fa;
+}
+
+.cadastro-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.cadastro-header {
+    background-color: white;
+    padding: 30px 20px 10px 20px;
+    text-align: center;
+}
+
+.cadastro-header h3 {
+    color: rgb(36, 36, 36) !important;
+}
+
+.btn-cadastro {
+    background-color:  #aa0000;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    transition: background 0.3s;
+}
+
+.btn-cadastro:hover { 
+    background-color:  #e03232; 
+    color: white; 
+}
+
+.card-footer a {
+    color: rgb(66, 66, 66) !important; 
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.card-footer a:hover {
+    color: rgb(201, 14, 14) !important; 
+}
+
+.helptext {
+    display: block;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+ul {
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: #6c757d;
+}

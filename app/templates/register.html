@@ -16,8 +16,8 @@
         <div class="row justify-content-center">
             <div class="col-md-6 col-lg-5">
                 
-                <div class="card cadastro-card">
-                    <div class="cadastro-header">
+                <div class="card register-card">
+                    <div class="register-header">
                         <h3 class="fw-bold">Cadastro de Usuário</h3> 
                         <p class="text-muted small">Preencha os dados abaixo para criar sua conta</p>
                     </div>
@@ -48,14 +48,14 @@
                             {% endfor %}
 
                             <div class="d-grid gap-2 mt-4">
-                                <button type="submit" class="btn btn-cadastro">Cadastrar</button>
+                                <button type="submit" class="btn btn-register">Cadastrar</button>
                             </div>
                         </form>
                     </div>
                     
                     <div class="card-footer bg-white text-center py-3 border-0">
                         <p class="mb-0 small">
-                            Já tem conta? <a href="#" class="fw-bold text-decoration-none">Faça login</a>
+                            Já tem conta? <a href="{% url 'login' %}" class="fw-bold text-decoration-none">Faça login</a>
                         </p>
                     </div>
                 </div>

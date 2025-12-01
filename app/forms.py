@@ -8,7 +8,7 @@ class BootstrapFormMixin:
         for field in self.fields:
             self.fields[field].widget.attrs.update({'class': 'form-control mb-2'})
 
-class registerForm(BootstrapFormMixin, UserCreationForm):
+class RegisterForm(BootstrapFormMixin, UserCreationForm):
     email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={'class': 'form-control mb-2'}))
     
     class Meta:
@@ -27,4 +27,14 @@ class registerForm(BootstrapFormMixin, UserCreationForm):
         if 'password_2' in self.fields:
             self.fields['password_2'].widget.attrs.update({'placeholder': 'Confirme sua senha'})
 
-        
+class LoginForm(AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].widget.attrs.update({
+            'class': 'form-control',
+            'placeholder': 'Digite seu usuário'
+        })
+        self.fields['password'].widget.attrs.update({
+            'class': 'form-control',
+            'placeholder': 'Digite sua senha'
+        })

@@ -1,7 +1,9 @@
 
 from django.shortcuts import render, redirect
 from .models import Solicitacao
-from .forms import registerForm
+from .forms import RegisterForm
+from django.contrib.auth import login
+
 
 
 def dashboardAluno(request):     
@@ -13,12 +15,12 @@ def listar_solicitacoes(request):
 
 def register(request):
     if request.method == 'POST':
-        form = registerForm(request.POST)
+        form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
-            register(request, user)
+            login(request, user)
             return redirect('dashboardAluno')
     else:
-        form = registerForm()
+        form = RegisterForm()
     return render(request, 'register.html', {'form': form})
 

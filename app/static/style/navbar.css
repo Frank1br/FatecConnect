@@ -99,8 +99,25 @@ body, html {
     color: white;
 }
 
-@media (min-width: 992px) {
+@media (max-width: 991.98px) {
+    /* Força o fundo vermelho na lista colapsada para telas pequenas */
+    .navbar-collapse {
+        background-color: var(--fatec-red); 
+    }
+    
+    /* Garante que os links e o bloco de login/sair se alinhem corretamente no mobile */
     .navbar-nav .nav-item {
-        margin: 0 5px; 
+        margin: 5px 0; /* Espaçamento vertical entre os itens */
+    }
+
+    .navbar-nav .nav-link,
+    .perfil-link,
+    .btn-logout {
+        text-align: left; /* Alinha o texto/conteúdo à esquerda */
+        padding-left: 15px;
+        width: 100%;
+        display: flex; /* Garante que os ícones fiquem alinhados com o texto */
+        align-items: center;
+        justify-content: start;
     }
 }

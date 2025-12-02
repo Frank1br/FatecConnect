@@ -1,4 +1,5 @@
-{% extends "template.html" %}
+{% extends "templateMonitor.html" %}
+{% load static %}
 
 {% block titulo %} Dashboard Monitor {% endblock %}
 
@@ -42,6 +43,7 @@
                     <th scope="col">Monitor</th>
                     <th scope="col">Link</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,21 +52,45 @@
                     <td>Revisão: Algoritmo e Lógica da Programação</td>
                     <td>Rigonne (Você)</td>
                     <td>...</td>
-                    <td><button type="button" class="btn btn-success confirmar-btn" data-id="1">Confirmar</button></td>
+                    <td class="text-secondary">Pendente</td>
+                    <td class="align-middle d-flex gap-1">
+                        <button class="editar-btn" data-id="1">
+                            <img src="{% static 'midia/icons/edit.png' %}" alt="Confirmar" style="width:32px;">
+                        </button>
+                        <button class="deletar-btn" data-id="4">
+                            <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:32px;">
+                        </button>
+                    </td>
                 </tr>
                 <tr>
                     <td>Quinta-feira, 17:10</td>
                     <td>Revisão: Algoritmo e Lógica da Programação</td>
                     <td>Rigonne (Você)</td>
                     <td>...</td>
-                    <td><button type="button" class="btn btn-success confirmar-btn" data-id="2">Confirmar</button></td>
+                    <td class="text-secondary">Pendente</td>
+                    <td class="align-middle d-flex gap-1">
+                        <button class="editar-btn" data-id="2">
+                            <img src="{% static 'midia/icons/edit.png' %}" alt="Confirmar" style="width:32px;">
+                        </button>
+                        <button class="deletar-btn" data-id="5">
+                            <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:32px;">
+                        </button>
+                    </td>
                 </tr>
                 <tr>
                     <td>Sábado, 14:10</td>
                     <td>Revisão: Algoritmo e Lógica da Programação</td>
                     <td>Rigonne (Você)</td>
                     <td>...</td>
-                    <td><button type="button" class="btn btn-success confirmar-btn" data-id="3">Confirmar</button></td>
+                    <td class="text-secondary">Pendente</td>
+                    <td class="align-middle d-flex gap-1">
+                        <button class="editar-btn" data-id="3">
+                            <img src="{% static 'midia/icons/edit.png' %}" alt="Confirmar" style="width:32px;">
+                        </button>
+                        <button class="deletar-btn" data-id="6">
+                            <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:32px;">
+                        </button>
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -113,7 +139,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title">Confirmar Agendamento</h5>
+                <h5 class="modal-title">Editar Informações</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
@@ -140,7 +166,7 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="botaoSalvar">Salvar</button>
+                <button type="button" class="btn btn-success" id="botaoSalvarConfirmacao">Confirmar</button>
             </div>
 
         </div>
@@ -148,7 +174,7 @@
 </div>
 </div>
 <script>
-document.querySelectorAll('.confirmar-btn').forEach(btn => {
+document.querySelectorAll('.editar-btn').forEach(btn => {
     btn.addEventListener('click', function () { 
         let id = this.getAttribute('data-id');
         document.getElementById('agendamentoId').value = id;

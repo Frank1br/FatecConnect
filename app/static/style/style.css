@@ -22,10 +22,8 @@ a:hover{
     left: 0;
     top: 0;
     font-family: Arial, sans-serif;
-
-     display: flex;
+    display: flex;
     flex-direction: column;  /* itens empilhados verticalmente */
-
 }
 
 .logo-text{
@@ -34,7 +32,6 @@ a:hover{
     font-weight: 700;
     color: rgb(238, 238, 238);
     text-decoration: solid;
-    
 }
 
 /* Links */

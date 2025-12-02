@@ -60,6 +60,7 @@ def registerMonitor(request):
 def monitoria(request):     
     return render(request, 'monitoria.html')
 
+<<<<<<< HEAD
 def contatoMonitor(request):
     if request.method == 'POST':
         form = ContatoMonitorForm(request.POST)
@@ -74,3 +75,7 @@ def contatoMonitor(request):
         'form_contato': form
     }
     return render(request, 'contatoMonitor.html', context)
+=======
+def home(request):     
+    return render(request, 'home.html')
+>>>>>>> dc8c72145b2743da323a66b6ffcfbca9a94a65f4

@@ -59,3 +59,6 @@ def registerMonitor(request):
 
 def monitoria(request):     
     return render(request, 'monitoria.html')
+
+def home(request):     
+    return render(request, 'home.html')

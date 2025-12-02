@@ -1,0 +1,102 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block titulo %} FATEConnect {% endblock %}
+
+{% block extra_css %} 
+    <link rel="stylesheet" href="{% static 'style/home.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+
+<section class="hero-section py-5 py-md-5">
+    <div class="container text-center">
+        <p class="lead-tag mb-2">Conectando o Futuro da Tecnologia</p>
+        <h3 class="display-3 fw-bold mb-4">
+            Seu Ponto de Encontro para <span class="text-fatec">Monitorias FATEC</span>.
+        </h3>
+        <p class="lead text-secondary mx-auto mb-5 max-w-lg">
+            Encontre monitores especializados, agende sessões de apoio e fortaleça seus estudos em todas as matérias de TI e Gestão da FATEC.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'register' %}" class="btn btn-primary-fatec btn-lg fw-bold px-5">
+                Sou Aluno
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="{% url 'registerMonitor' %}" class="btn btn-outline-primary-fatec btn-lg fw-bold px-5">
+                Quero Ser Monitor
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="sobre" class="py-5 py-md-6 bg-light">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            
+            <div class="col-lg-6">
+                <h3 class="display-5 fw-bold text-fatec mb-4 border-bottom border-fatec-light pb-2">Sobre o FATEConnect</h3>
+                
+                <p class="text-lg text-secondary mb-4">
+                    O FATEConnect nasceu da necessidade de fortalecer a comunidade acadêmica da FATEC Praia Grande através da colaboração. Nossa missão é simples: conectar alunos que buscam apoio com colegas monitores que dominam as matérias e estão dispostos a compartilhar conhecimento.
+                </p>
+                <p class="text-lg text-secondary mb-4">
+                    Somos a ponte entre o desafio e a solução, garantindo que o conhecimento de alto nível da FATEC seja acessível a todos, de forma flexível e eficiente.
+                </p>
+                <a href="#servico" class="text-fatec fw-bold hover-link">
+                    Veja como funciona
+                    <i class="bi bi-arrow-down ms-1"></i>
+                </a>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="rounded-3 overflow-hidden shadow-lg border border-4 border-white">
+                    <img src="{% static 'midia/fatecPG.png'%}" alt="Ilustração de alunos colaborando em grupo de estudos" class="img-fluid w-100 object-fit-cover">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="servico" class="py-5 py-md-6 bg-white">
+    <div class="container">
+        <h3 class="text-center display-6 fw-bold text-dark mb-5">Nossos Serviços em 3 Passos</h3>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+            
+            <div class="col">
+                <div class="service-card p-4 h-100">
+                    <div class="icon-circle text-fatec mb-4">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h4 class="h5 fw-bold text-dark mb-2">1. Filtro Inteligente</h4>
+                    <p class="text-secondary">Busque monitores por curso, matéria ou nome. Encontre o especialista ideal rapidamente.</p>
+                </div>
+            </div>
+            
+            <div class="col">
+                <div class="service-card p-4 h-100">
+                    <div class="icon-circle text-fatec mb-4">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h4 class="h5 fw-bold text-dark mb-2">2. Solicitação Rápida</h4>
+                    <p class="text-secondary">Envie sua requisição e receba a confirmação do horário e link de acesso.</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="service-card p-4 h-100">
+                    <div class="icon-circle text-fatec mb-4">
+                        <i class="bi bi-laptop"></i>
+                    </div>
+                    <h4 class="h5 fw-bold text-dark mb-2">3. Conexão Online</h4>
+                    <p class="text-secondary">Acesse o dashboard, veja o status 'Aceito' e clique no link para começar sua monitoria.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

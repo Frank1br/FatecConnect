@@ -12,4 +12,5 @@ urlpatterns = [
     path('registerMonitor/', views.registerMonitor, name='registerMonitor'),
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
     path('monitoria/', views.monitoria, name='monitoria'),
+    path('home/', views.home, name='home'),
 ]

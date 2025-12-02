@@ -1,7 +1,10 @@
-{% extends "templateMonitor.html" %}
+{% extends "navbar.html" %}
 {% load static %}
-
 {% block titulo %} Adicionar Monitoria {% endblock %}
+
+{% block extra_css %} 
+    <link rel="stylesheet" href="{% static 'style/card.css' %}">
+{% endblock %}
 
 {% block conteudo %}
 <div class="main-content">

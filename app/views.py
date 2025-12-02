@@ -74,5 +74,10 @@ def contatoMonitor(request):
         'form_contato': form
     }
     return render(request, 'contatoMonitor.html', context)
+
 def home(request):     
     return render(request, 'home.html')
+
+def contatoAluno(request):
+    return render(request, 'contatoAluno.html')
+...

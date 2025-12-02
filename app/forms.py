@@ -71,7 +71,7 @@ class ContatoMonitorForm(BootstrapFormMixin, forms.ModelForm):
         model = ContatoMonitor
         fields = ['nomeMonitor', 'emailMonitor', 'disciplina', 'mensagem']
         widgets = {
-            'nomeMonitor': forms.TextInput(attrs={'placeholder': 'Digite seu nome Monitor'}),
+            'nomeMonitor': forms.TextInput(attrs={'placeholder': 'Digite seu nome'}),
             'emailMonitor': forms.EmailInput(attrs={'placeholder': 'Digite seu e-mail'}),
             'disciplina': forms.TextInput(attrs={'placeholder': 'Digite a disciplina ministrada'}),
             'mensagem': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Digite sua mensagem'}),

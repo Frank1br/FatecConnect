@@ -14,4 +14,5 @@ urlpatterns = [
     path('monitoria/', views.monitoria, name='monitoria'),
     path('contatoMonitor/', views.contatoMonitor, name='contatoMonitor'),
     path('home/', views.home, name='home'),
+    path('contatoAluno/', views.contatoAluno, name='contatoAluno'),
 ]

@@ -66,7 +66,7 @@ def contatoMonitor(request):
         if form.is_valid():
             form.save()
             messages.success(request, 'Mensagem enviada com sucesso!')
-            return redirect('contato')
+            return redirect('contatoMonitor')
     else:
         form = ContatoMonitorForm()
 

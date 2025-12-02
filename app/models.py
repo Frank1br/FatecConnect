@@ -33,3 +33,12 @@ class Monitor(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.matter_name}"
+    
+class ContatoMonitor(models.Model):
+    nomeMonitor = models.CharField(max_length=100)
+    emailMonitor = models.EmailField()
+    disciplina = models.TextField()
+    mensagem = models.TextField()
+
+    def __str__(self):
+        return f"Mensagem de {self.nomeMonitor}"

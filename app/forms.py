@@ -1,5 +1,5 @@
 from django import forms
-from .models import Monitoria
+from .models import Monitoria, ContatoMonitor
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 
@@ -65,3 +65,14 @@ class LoginForm(AuthenticationForm):
             'class': 'form-control',
             'placeholder': 'Digite sua senha'
         })
+
+class ContatoMonitorForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = ContatoMonitor
+        fields = ['nomeMonitor', 'emailMonitor', 'disciplina', 'mensagem']
+        widgets = {
+            'nomeMonitor': forms.TextInput(attrs={'placeholder': 'Digite seu nome Monitor'}),
+            'emailMonitor': forms.EmailInput(attrs={'placeholder': 'Digite seu e-mail'}),
+            'disciplina': forms.TextInput(attrs={'placeholder': 'Digite a disciplina ministrada'}),
+            'mensagem': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Digite sua mensagem'}),
+        }

@@ -1,8 +1,9 @@
 from django.shortcuts import render
 from .models import Solicitacao, Monitoria,Monitor
-from .forms import MonitoriaForm,RegisterForm, RegisterMonitorForm
+from .forms import MonitoriaForm,RegisterForm, RegisterMonitorForm, ContatoMonitorForm
 from django.shortcuts import render, redirect
 from django.contrib.auth import login
+from django.contrib import messages
 
 def dashboardAluno(request):     
     return render(request, 'dashboardAluno.html')
@@ -14,17 +15,16 @@ def listar_solicitacoes(request):
 def dashboardMonitor(request):     
     return render(request, 'dashboardMonitor.html')
 
-def adicionarMonitoria(request):     
-    return render(request, 'adicionarMonitoria.html')
-
-
-def adicionar_monitoria(request):
+def adicionarMonitoria(request):
     if request.method == 'POST':
         form = MonitoriaForm(request.POST)
         if form.is_valid():
+            monitor = Monitor.objects.get(user=request.user)
             monitoria = form.save(commit=False)
+            monitoria.nome_monitor = monitor.matter_name  
             monitoria.monitor = request.user  
             monitoria.save()
+
             return redirect('dashboardMonitor')
     else:
         form = MonitoriaForm()
@@ -59,3 +59,18 @@ def registerMonitor(request):
 
 def monitoria(request):     
     return render(request, 'monitoria.html')
+
+def contatoMonitor(request):
+    if request.method == 'POST':
+        form = ContatoMonitorForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Mensagem enviada com sucesso!')
+            return redirect('contato')
+    else:
+        form = ContatoMonitorForm()
+
+    context = {
+        'form_contato': form
+    }
+    return render(request, 'contatoMonitor.html', context)

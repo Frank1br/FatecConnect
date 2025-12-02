@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
 class Solicitacao(models.Model):
     titulo = models.CharField(max_length=100)
     status = models.CharField(
@@ -17,7 +16,6 @@ class Solicitacao(models.Model):
     def __str__(self):
         return self.titulo
 
-
 class Monitoria(models.Model):
     monitor = models.ForeignKey(User, on_delete=models.CASCADE)  
     nome_disciplina = models.CharField(max_length=100)
@@ -29,3 +27,9 @@ class Monitoria(models.Model):
     def __str__(self):
         return f"{self.nome_disciplina} - {self.monitor.username}"
 
+class Monitor(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    matter_name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.matter_name}"

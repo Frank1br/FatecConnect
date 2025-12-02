@@ -1,0 +1,162 @@
+{% extends "template.html" %}
+
+{% block titulo %} Dashboard Monitor {% endblock %}
+
+{% block conteudo %}
+<div class="main-content"> 
+
+    <div class="d-flex justify-content-between align-items-center mb-4 pt-3">
+        <h3>Dashboard do Monitor</h3>
+    </div>
+
+    <hr>
+    <div class="cards-container" >
+        <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Total de Aulas Lecionadas:</h5>
+                <h5 class="display-4">10</h5> </div>
+        </div>
+        <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Monitorias Agendadas:</h5>
+                <h5 class="display-4">3</h5>
+            </div>
+        </div>
+        <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Próxima Monitoria:</h5>
+                <p>Você não possui nenhuma monitoria agendada</p>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <h4 class="mt-4 mb-3">Agendamentos</h4>
+    
+    <div class="scroll-table-wrapper">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th scope="col">Horário</th>
+                    <th scope="col">Nome da Materia</th>
+                    <th scope="col">Monitor</th>
+                    <th scope="col">Link</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Hoje, 18:30</td>
+                    <td>Revisão: Algoritmo e Lógica da Programação</td>
+                    <td>Rigonne (Você)</td>
+                    <td>...</td>
+                    <td><button type="button" class="btn btn-success confirmar-btn" data-id="1">Confirmar</button></td>
+                </tr>
+                <tr>
+                    <td>Quinta-feira, 17:10</td>
+                    <td>Revisão: Algoritmo e Lógica da Programação</td>
+                    <td>Rigonne (Você)</td>
+                    <td>...</td>
+                    <td><button type="button" class="btn btn-success confirmar-btn" data-id="2">Confirmar</button></td>
+                </tr>
+                <tr>
+                    <td>Sábado, 14:10</td>
+                    <td>Revisão: Algoritmo e Lógica da Programação</td>
+                    <td>Rigonne (Você)</td>
+                    <td>...</td>
+                    <td><button type="button" class="btn btn-success confirmar-btn" data-id="3">Confirmar</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+<h4 class="mt-4 mb-3">Dúvidas dos Alunos</h4>
+
+<div class="scroll-table-wrapper">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th scope="col">Para</th>
+                <th scope="col">Nome do Aluno</th>
+                <th scope="col">Email do Aluno</th>
+                <th scope="col">Curso</th>
+                <th scope="col">Dúvida</th>
+                <th scope="col">Responder</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in duvidas %}
+            <tr>
+                <td>{{ d.para }}</td>
+                <td>{{ d.nome }}</td>
+                <td>{{ d.email }}</td>
+                <td>{{ d.curso }}</td>
+                <td>{{ d.duvida }}</td>
+                <td>
+                    <a href="mailto:{{ d.email }}?subject=Resposta à sua dúvida&body=Olá {{ d.nome }},%0D%0A%0D%0A" class="btn btn-primary btn-sm">
+                        Responder
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">Nenhuma dúvida recebida.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- modal-->
+<div class="modal fade" id="confirmarModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar Agendamento</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formConfirmar">
+                    <input type="hidden" id="agendamentoId">
+
+                    <div class="mb-3">
+                        <label class="form-label">Novo Horário</label>
+                        <input type="text" class="form-control" id="horarioAjustado" placeholder="Ex: Hoje, 18:40">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Link da Reunião</label>
+                        <input type="text" class="form-control" id="link" placeholder="Cole o link da reunião">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Observações (Opcional)</label>
+                        <textarea class="form-control" id="obs"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="botaoSalvar">Salvar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.confirmar-btn').forEach(btn => {
+    btn.addEventListener('click', function () { 
+        let id = this.getAttribute('data-id');
+        document.getElementById('agendamentoId').value = id;
+
+        let modal = new bootstrap.Modal(document.getElementById('confirmarModal'));
+        modal.show();
+    });
+});
+</script>
+
+{% endblock %}

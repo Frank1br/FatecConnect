@@ -56,3 +56,6 @@ def registerMonitor(request):
         form = RegisterMonitorForm()
 
     return render(request, 'registerMonitor.html', {'form': form})
+
+def monitoria(request):     
+    return render(request, 'monitoria.html')

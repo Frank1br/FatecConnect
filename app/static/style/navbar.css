@@ -1,0 +1,123 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; 
+}
+
+:root {
+    --fatec-red: #aa0000;
+    --fatec-text-color: #f8f9fa;
+}
+
+.navbar-custom {
+    background-color: var(--fatec-red);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link {
+    color: var(--fatec-text-color);
+    font-weight: 500;
+    margin: 0 10px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: var(--fatec-dark-red);
+    color: var(--fatec-text-color);
+}
+
+.navbar-nav .nav-item:last-child {
+    margin-left: 15px;
+}
+
+.perfil-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    color: var(--fatec-text-color);
+}
+
+.perfil-link:hover {
+    background-color: var(--fatec-dark-red);
+    color: var(--fatec-text-color);
+}
+
+.perfil-icone {
+    width: 24px; 
+    height: 24px;
+    margin-right: 8px;
+    filter: invert(100%);
+}
+
+.perfil-texto {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fatec-text-color);
+}
+
+.btn-logout {
+    padding: 0;
+    line-height: 1;
+    margin-left: 10px;
+    color: white;
+}
+
+.btn-logout img {
+    width: 28px;
+    transition: opacity 0.3s;
+}
+
+.btn-logout:hover img {
+    opacity: 0.8;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer-custom {
+    background-color: var(--fatec-red); 
+    color: var(--fatec-text-color);
+    padding: 15px 0; 
+    width: 100%;
+    margin-top: 0; 
+}
+
+.icon-login {
+    color: white;
+}
+
+@media (max-width: 991.98px) {
+    /* Força o fundo vermelho na lista colapsada para telas pequenas */
+    .navbar-collapse {
+        background-color: var(--fatec-red); 
+    }
+    
+    /* Garante que os links e o bloco de login/sair se alinhem corretamente no mobile */
+    .navbar-nav .nav-item {
+        margin: 5px 0; /* Espaçamento vertical entre os itens */
+    }
+
+    .navbar-nav .nav-link,
+    .perfil-link,
+    .btn-logout {
+        text-align: left; /* Alinha o texto/conteúdo à esquerda */
+        padding-left: 15px;
+        width: 100%;
+        display: flex; /* Garante que os ícones fiquem alinhados com o texto */
+        align-items: center;
+        justify-content: start;
+    }
+}

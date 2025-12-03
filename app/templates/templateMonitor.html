@@ -25,8 +25,12 @@
         <div class="bottom-items">
             <a href="{% url 'contatoMonitor' %}"><img src ="{% static 'midia/icons/contato.png' %}"  width="24px">Contate-nós</a>
 
-                <a class="dropdown-item" href="#"><img src ="{% static 'midia/icons/sairLogin.png' %}"  width="24px"> Sair da conta </a>
-            </a>
+            <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                {% csrf_token %}
+                <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; width: 100%; text-align: left; padding: 10px 20px; display: flex; align-items: center;">
+                    <img src="{% static 'midia/icons/sairLogin.png' %}" width="24px" style="margin-right: 10px;"> Sair da conta
+                </button>
+            </form>
         </div>
         </ul>
     </div>    

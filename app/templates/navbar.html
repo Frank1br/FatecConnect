@@ -28,33 +28,33 @@
 
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Início</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'monitoria' %}">Monitoria</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contatoAluno' %}">Contato</a></li>
 
-                    {% comment %} {% if user.is_authenticated %} {% endcomment %}
-                        {% comment %} <li class="nav-item text-center">
-                            <a href="{% url 'dashboardAluno' %}" class="perfil-link">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item text-center">
+                            <a href="{% if user.tipo == 'ALUNO' %}{% url 'dashboardAluno' %}{% elif user.tipo == 'MONITOR' %}{% url 'dashboardMonitor' %}{% else %}{% url 'home' %}{% endif %}" class="perfil-link">
                                 <img src="{% static 'midia/icons/login.png' %}" class="perfil-icone">
-                                <div class="perfil-texto">Olá, User</div>
+                                <div class="perfil-texto">Olá, {{ user.get_full_name|default:user.username }}</div>
                             </a>
-                        </li> {% endcomment %}
+                        </li>
 
                         <li class="nav-item text-center">
-                            <form action="#" method="post">
+                            <form action="{% url 'logout' %}" method="post">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-logout bg-transparent border-0">
-                                    <img src="{% static 'midia/icons/sairLogin.png' %}"style="width: 28px;">
+                                    <img src="{% static 'midia/icons/sairLogin.png' %}" style="width: 28px;" title="Sair">
                                 </button>
                             </form>
                         </li>
 
-                    {% comment %} {% else %} {% endcomment %}
+                    {% else %}
                         <li class="nav-item text-center">
                             <a href="{% url 'login' %}" class="perfil-link">
                                 <img src="{% static 'midia/icons/login.png' %}" class="icon-login" style="width: 28px;">
                                 <div class="perfil-texto">Login</div>
                             </a>
                         </li>
-                    {% comment %} {% endif %} {% endcomment %}
+                    {% endif %}
                 </ul>
 
             </div>

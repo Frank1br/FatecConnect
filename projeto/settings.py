@@ -76,26 +76,21 @@ WSGI_APPLICATION = 'projeto.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'djongo',
-<<<<<<< HEAD
-        'NAME': 'fateconnect_db', 
-        'CLIENT': {
-            'host': 'localhost',
-            'port': 27017,
-=======
-        'NAME': 'fatecconnect',
+        'NAME': 'db_fateconnect',
         'ENFORCE_SCHEMA': False,
         'CLIENT': {
             'host': 'localhost',
             'port': 27017,
-            'username': 'fatecconnect',
-            'password': 'senhateste',
->>>>>>> develop
         }
     }
 }
 
 
 AUTH_USER_MODEL = 'app.Usuario'
+
+# URLs de autenticação
+LOGIN_URL = '/login/'
+LOGOUT_REDIRECT_URL = '/home/'
 
 
 # Password validation
@@ -133,6 +128,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'app' / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Media files (Uploaded content)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

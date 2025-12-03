@@ -7,8 +7,8 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4 pt-3">
         <h3>Dashboard do Aluno</h3>
-        <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search"/>
+        <form class="d-flex" role="search" method="get">
+            <input class="form-control me-2" type="search" name="search" placeholder="Buscar por matéria" aria-label="Search" value="{{ search_query }}"/>
             <button class="btn btn-danger" type="submit">Buscar</button>
         </form>
     </div>
@@ -18,18 +18,23 @@
         <div class="card" >
             <div class="card-body">
                 <h5 class="card-title">Total de Aulas assistidas:</h5>
-                <h5 class="display-4">14</h5> </div>
+                <h5 class="display-4">{{ total_aulas }}</h5> </div>
         </div>
         <div class="card" >
             <div class="card-body">
                 <h5 class="card-title">Monitorias Agendadas:</h5>
-                <h5 class="display-4">5</h5>
+                <h5 class="display-4">{{ monitorias_agendadas }}</h5>
             </div>
         </div>
         <div class="card" >
             <div class="card-body">
                 <h5 class="card-title">Próxima Monitoria:</h5>
-                <p>Você não possui nenhuma monitoria agendada</p>
+                {% if proxima_monitoria %}
+                    <p><strong>{{ proxima_monitoria.materia_solicitada }}</strong><br>
+                    {{ proxima_monitoria.dia }} às {{ proxima_monitoria.horario }}</p>
+                {% else %}
+                    <p>Você não possui nenhuma monitoria agendada</p>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -49,27 +54,27 @@
                 </tr>
             </thead>
             <tbody>
+                {% for agendamento in agendamentos %}
                 <tr>
-                    <td>Hoje, 18:30</td>
-                    <td>Revisão: Algoritmo e Lógica da Programação</td>
-                    <td>Rigonne</td>
-                    <td>...</td>
-                    <td class="text-success">Aceito</td>
+                    <td>{{ agendamento.dia }}, {{ agendamento.horario }}</td>
+                    <td>{{ agendamento.materia_solicitada }}</td>
+                    <td>{{ agendamento.monitor_nome }}</td>
+                    <td>
+                        {% if agendamento.link_meeting %}
+                            <a href="{{ agendamento.link_meeting }}" target="_blank">Acessar</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td class="{% if agendamento.status == 'ACEITO' %}text-success{% elif agendamento.status == 'RECUSADO' %}text-danger{% else %}text-secondary{% endif %}">
+                        {{ agendamento.get_status_display }}
+                    </td>
                 </tr>
+                {% empty %}
                 <tr>
-                    <td>Quinta-feira, 17:10</td>
-                    <td>Banco Relacional</td>
-                    <td>Frank</td>
-                    <td>...</td>
-                    <td class="text-danger">Negado</td>
+                    <td colspan="5" class="text-center">Nenhum agendamento encontrado.</td>
                 </tr>
-                <tr>
-                    <td>Sábado, 14:10</td>
-                    <td>Revisão: Design</td>
-                    <td>Aline</td>
-                    <td>...</td>
-                    <td class="text-secondary">Pendente</td>
-                </tr>
+                {% endfor %}
             </tbody>
         </table>
     </div>
@@ -79,22 +84,16 @@
 <div class="list-container mt-5">
     <h4>Histórico</h4>
     <ul class="list-group">
-        
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            Monitoria de Programação em Python
-            <small class="text-muted">Ocorrido em: 15/Out ás 16:50</small>
-        </li>
-        
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            Monitoria de Banco de Dados
-            <small class="text-muted">Ocorrido em: 01/Nov ás 13:00</small>
-        </li>
-        
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            Monitoria de Redes de Computadores
-            <small class="text-muted">Ocorrido em: 25/Nov ás 14:10</small>
-        </li>
-        
+        {% for aula in agendamentos %}
+            {% if aula.status == 'CONCLUIDO' %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Monitoria de {{ aula.materia_solicitada }}
+                <small class="text-muted">Ocorrido em: {{ aula.dia }} às {{ aula.horario }}</small>
+            </li>
+            {% endif %}
+        {% empty %}
+            <li class="list-group-item text-center">Nenhuma monitoria concluída ainda.</li>
+        {% endfor %}
     </ul>
 </div>
     

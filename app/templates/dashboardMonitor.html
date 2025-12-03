@@ -4,7 +4,8 @@
 {% block titulo %} Dashboard Monitor {% endblock %}
 
 {% block conteudo %}
-<div class="main-content"> 
+<div class="main-content">
+    {% csrf_token %}
 
     <div class="d-flex justify-content-between align-items-center mb-4 pt-3">
         <h3>Dashboard do Monitor</h3>
@@ -15,18 +16,24 @@
         <div class="card" >
             <div class="card-body">
                 <h5 class="card-title">Total de Aulas Lecionadas:</h5>
-                <h5 class="display-4">10</h5> </div>
+                <h5 class="display-4">{{ total_aulas }}</h5> </div>
         </div>
         <div class="card" >
             <div class="card-body">
                 <h5 class="card-title">Monitorias Agendadas:</h5>
-                <h5 class="display-4">3</h5>
+                <h5 class="display-4">{{ monitorias_agendadas }}</h5>
             </div>
         </div>
         <div class="card" >
             <div class="card-body">
                 <h5 class="card-title">Próxima Monitoria:</h5>
-                <p>Você não possui nenhuma monitoria agendada</p>
+                {% if proxima_monitoria %}
+                    <p><strong>{{ proxima_monitoria.materia_solicitada }}</strong><br>
+                    Aluno: {{ proxima_monitoria.aluno_nome }}<br>
+                    {{ proxima_monitoria.dia }} às {{ proxima_monitoria.horario }}</p>
+                {% else %}
+                    <p>Você não possui nenhuma monitoria agendada</p>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -47,51 +54,38 @@
                 </tr>
             </thead>
             <tbody>
+                {% for agendamento in agendamentos %}
                 <tr>
-                    <td>Hoje, 18:30</td>
-                    <td>Revisão: Algoritmo e Lógica da Programação</td>
-                    <td>Rigonne (Você)</td>
-                    <td>...</td>
-                    <td class="text-secondary">Pendente</td>
+                    <td>{{ agendamento.dia }}, {{ agendamento.horario }}</td>
+                    <td>{{ agendamento.materia_solicitada }}</td>
+                    <td>{{ agendamento.aluno_nome }}</td>
+                    <td>
+                        {% if agendamento.link_meeting %}
+                            <a href="{{ agendamento.link_meeting }}" target="_blank">{{ agendamento.link_meeting|truncatewords:3 }}</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td class="{% if agendamento.status == 'ACEITO' %}text-success{% elif agendamento.status == 'RECUSADO' %}text-danger{% else %}text-secondary{% endif %}">
+                        {{ agendamento.get_status_display }}
+                    </td>
                     <td class="align-middle d-flex gap-1">
-                        <button class="editar-btn" data-id="1">
-                            <img src="{% static 'midia/icons/edit.png' %}" alt="Confirmar" style="width:32px;">
-                        </button>
-                        <button class="deletar-btn" data-id="4">
-                            <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:32px;">
-                        </button>
+                        <a href="{% url 'aceitar_solicitacao' agendamento.pk %}" class="btn btn-sm btn-success" title="Aceitar">
+                            <img src="{% static 'midia/icons/edit.png' %}" alt="Aceitar" style="width:24px;">
+                        </a>
+                        <form method="POST" action="{% url 'deletar_solicitacao' agendamento.pk %}" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja deletar esta solicitação?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger" title="Deletar">
+                                <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:24px;">
+                            </button>
+                        </form>
                     </td>
                 </tr>
+                {% empty %}
                 <tr>
-                    <td>Quinta-feira, 17:10</td>
-                    <td>Revisão: Algoritmo e Lógica da Programação</td>
-                    <td>Rigonne (Você)</td>
-                    <td>...</td>
-                    <td class="text-secondary">Pendente</td>
-                    <td class="align-middle d-flex gap-1">
-                        <button class="editar-btn" data-id="2">
-                            <img src="{% static 'midia/icons/edit.png' %}" alt="Confirmar" style="width:32px;">
-                        </button>
-                        <button class="deletar-btn" data-id="5">
-                            <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:32px;">
-                        </button>
-                    </td>
+                    <td colspan="6" class="text-center">Nenhum agendamento encontrado.</td>
                 </tr>
-                <tr>
-                    <td>Sábado, 14:10</td>
-                    <td>Revisão: Algoritmo e Lógica da Programação</td>
-                    <td>Rigonne (Você)</td>
-                    <td>...</td>
-                    <td class="text-secondary">Pendente</td>
-                    <td class="align-middle d-flex gap-1">
-                        <button class="editar-btn" data-id="3">
-                            <img src="{% static 'midia/icons/edit.png' %}" alt="Confirmar" style="width:32px;">
-                        </button>
-                        <button class="deletar-btn" data-id="6">
-                            <img src="{% static 'midia/icons/delete.png' %}" alt="Deletar" style="width:32px;">
-                        </button>
-                    </td>
-                </tr>
+                {% endfor %}
             </tbody>
         </table>
     </div>
@@ -113,13 +107,13 @@
         <tbody>
             {% for d in duvidas %}
             <tr>
-                <td>{{ d.para }}</td>
-                <td>{{ d.nome }}</td>
-                <td>{{ d.email }}</td>
-                <td>{{ d.curso }}</td>
-                <td>{{ d.duvida }}</td>
+                <td>{{ d.nomeMonitor }}</td>
+                <td>{{ d.nomeMonitor }}</td>
+                <td>{{ d.emailMonitor }}</td>
+                <td>{{ d.disciplina }}</td>
+                <td>{{ d.mensagem }}</td>
                 <td>
-                    <a href="mailto:{{ d.email }}?subject=Resposta à sua dúvida&body=Olá {{ d.nome }},%0D%0A%0D%0A" class="btn btn-primary btn-sm">
+                    <a href="mailto:{{ d.emailMonitor }}?subject=Resposta à sua dúvida&body=Olá,%0D%0A%0D%0A" class="btn btn-primary btn-sm">
                         Responder
                     </a>
                 </td>
@@ -133,56 +127,6 @@
     </table>
 </div>
 
-<!-- modal-->
-<div class="modal fade" id="confirmarModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title">Editar Informações</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-
-            <div class="modal-body">
-                <form id="formConfirmar">
-                    <input type="hidden" id="agendamentoId">
-
-                    <div class="mb-3">
-                        <label class="form-label">Novo Horário</label>
-                        <input type="text" class="form-control" id="horarioAjustado" placeholder="Ex: Hoje, 18:40">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Link da Reunião</label>
-                        <input type="text" class="form-control" id="link" placeholder="Cole o link da reunião">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Observações (Opcional)</label>
-                        <textarea class="form-control" id="obs"></textarea>
-                    </div>
-                </form>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-success" id="botaoSalvarConfirmacao">Confirmar</button>
-            </div>
-
-        </div>
-    </div>
 </div>
-</div>
-<script>
-document.querySelectorAll('.editar-btn').forEach(btn => {
-    btn.addEventListener('click', function () { 
-        let id = this.getAttribute('data-id');
-        document.getElementById('agendamentoId').value = id;
-
-        let modal = new bootstrap.Modal(document.getElementById('confirmarModal'));
-        modal.show();
-    });
-});
-</script>
 
 {% endblock %}

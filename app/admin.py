@@ -1,3 +1,8 @@
 from django.contrib import admin
+from .models import ContatoMonitor
 
-# Register your models here.
+@admin.register(ContatoMonitor)
+class ContatoAdmin(admin.ModelAdmin):
+    list_display = ('nomeMonitor', 'emailMonitor', 'disciplina', 'mensagem')
+    search_fields = ('nomeMonitor', 'emailMonitor')
+    readonly_fields = ('nomeMonitor', 'emailMonitor', 'disciplina', 'mensagem') 

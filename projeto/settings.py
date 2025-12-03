@@ -76,10 +76,20 @@ WSGI_APPLICATION = 'projeto.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'djongo',
+<<<<<<< HEAD
         'NAME': 'fateconnect_db', 
         'CLIENT': {
             'host': 'localhost',
             'port': 27017,
+=======
+        'NAME': 'fatecconnect',
+        'ENFORCE_SCHEMA': False,
+        'CLIENT': {
+            'host': 'localhost',
+            'port': 27017,
+            'username': 'fatecconnect',
+            'password': 'senhateste',
+>>>>>>> develop
         }
     }
 }

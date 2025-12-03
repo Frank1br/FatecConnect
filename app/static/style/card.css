@@ -1,0 +1,68 @@
+.form-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    background-color: white;
+    padding: 40px;
+}
+
+.form-title {
+    color: #aa0000;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: rgba(0,0,0,0.05);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.btn-submit {
+    background-color: #aa0000;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #e03232;
+    color: white;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="time"],
+textarea,
+select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.helptext {
+    display: block;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+ul {
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: #6c757d;
+}

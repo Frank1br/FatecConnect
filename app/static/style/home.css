@@ -1,0 +1,105 @@
+.text-fatec {
+    color: #aa0000 !important;
+}
+
+.bg-fatec-dark {
+    background-color: #aa0000 !important;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.border-fatec-light {
+    border-color: #fbebeb !important;
+}
+
+.hover-link {
+    color: #aa0000;
+    transition: color 0.3s;
+}
+
+.hover-link:hover {
+    color: #880000;
+}
+
+.btn-primary-fatec {
+    background-color: #aa0000;
+    border-color: #aa0000;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary-fatec:hover {
+    background-color: #880000;
+    border-color: #880000;
+    color: white;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-outline-primary-fatec {
+    color: #aa0000;
+    border-color: #aa0000;
+    background-color: transparent;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-outline-primary-fatec:hover {
+    background-color: #fbebeb;
+    color: #880000;
+    border-color: #880000;
+}
+
+.hero-section {
+    background-color: #f8f9fa; 
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.lead-tag {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #aa0000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-section .display-3 {
+    font-size: 3rem;
+}
+
+@media (min-width: 768px) {
+    .hero-section .display-3 {
+        font-size: 4.5rem;
+    }
+}
+
+.hero-section .max-w-lg {
+    max-width: 600px;
+}
+
+.service-card {
+    background-color: white;
+    border: 1px solid #fbebeb;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.212);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.icon-circle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #fbebeb;
+    color: #aa0000; 
+    font-size: 1.8rem;
+}

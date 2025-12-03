@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %} {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div>
+             {% comment %} <img src ="{% static 'img/Cinnamoroll.png' %}"  width="24px"> {% endcomment %}
+        </div>
+        
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-text">FATEConnect</span>
+        </div>
+
+        <ul class="menu">
+            <br>
+            
+            <a href="{% url 'home' %}"> <img src ="{% static 'midia/icons/home.png' %}"  width="24px"> Início  </a>
+            <a href="{% url 'monitoria' %}"> <img src ="{% static 'midia/icons/grupo.png' %}"  width="24px"> Monitoria</a>
+            <a href="{% url 'dashboardAluno' %}"> <img src ="{% static 'midia/icons/dashboard.png' %}"  width="24px"> Dashboard</a>
+            <hr>
+        <div class="bottom-items">
+            <a href="{% url 'contatoAluno' %}"><img src ="{% static 'midia/icons/contato.png' %}"  width="24px">Contate-nós</a>
+
+                <a class="dropdown-item" href="#"><img src ="{% static 'midia/icons/sairLogin.png' %}"  width="24px"> Sair da conta </a>
+            </a>
+        </div>
+        </ul>
+    </div>    
+    </header>
+    <main>
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+</body>
+</html>

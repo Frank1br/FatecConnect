@@ -1,0 +1,65 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block titulo %} Contato do Monitor {% endblock %}
+
+{% block extra_css %} 
+    <link rel="stylesheet" href="{% static 'style/card.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="main-content">
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
+            <div class="col-md-6 col-lg-5">
+
+                <div class="form-card">
+                    <h2 class="form-title">Contato do Monitor</h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="form-container">
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold d-block text-start">
+                                    Nome do Monitor:
+                                </label>
+                                {{ form_contato.nomeMonitor }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold d-block text-start">
+                                    E-mail:
+                                </label>
+                                {{ form_contato.emailMonitor }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold d-block text-start">
+                                    Disciplina:
+                                </label>
+                                {{ form_contato.disciplina }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold d-block text-start">
+                                    Mensagem:
+                                </label>
+                                {{ form_contato.mensagem }}
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                Enviar Contato
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
